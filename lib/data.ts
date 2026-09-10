@@ -12,12 +12,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'ios-aujour',
+    name: 'iOS App — Aujour',
+    summary: 'A native SwiftUI audio journaling app, currently in TestFlight beta.',
+    detail:
+      'Aujour lowers the friction of journaling by letting users pick a daily prompt and speak instead of type, then organizes recordings into a browsable monthly calendar of memories.',
+    role: 'solo product manager + iOS developer — wrote the PRD, ran peer interviews to validate assumptions, and built the app end-to-end using SwiftUI and SwiftData in an MVVM architecture.',
+    stack: ['SwiftUI', 'SwiftData', 'AVFoundation'],
+    image: { src: '/img/aujour.png', alt: 'Aujour app screenshot' },
+    links: [
+      {
+        label: 'Case study',
+        href: 'https://app.notion.com/p/Building-aujour-prompt-based-audio-journal-3d613100347f805fa3d9cc8c189e26b9?source=copy_link',
+      },
+    ],
+  },
+  {
     slug: 'ios-gowes',
     name: 'iOS Prototype — Gowes',
     summary: 'A native SwiftUI app built during Apple Developer Academy.',
     detail:
       'Gowes helps cyclists estimate pollution exposure based on their route, duration, and departure time using spatio-temporal model.',
-    role: 'Project manager + iOS developer — coordinated 4 teammates, managed the project timeline and task board, and implemented the UI and MapKit-based route logic.',
+    role: 'project manager + iOS developer — coordinated 4 teammates, managed the project timeline and task board, and implemented the UI and MapKit-based route logic.',
     stack: ['SwiftUI', 'MapKit', 'CoreML', 'Foundation Models'],
     image: { src: '/img/gowes.png', alt: 'Gowes app screenshot' },
     links: [
