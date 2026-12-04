@@ -1,10 +1,15 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import type { ScreenGallery } from '@/lib/data';
 
 const PAD = 20; // matches px-5 on the track
+
+// Largest size that shows the whole 720x1377 screen. Set explicitly because `w-auto` would use
+// the srcset's intrinsic size, which is tiny on high-density phones.
+const FIT_WIDTH = 'min(100vw - 2rem, 90dvh * 720 / 1377)';
 
 type Props = ScreenGallery & {
   /** Accessible name for the list of screens. */
@@ -15,6 +20,7 @@ export default function ScreenCarousel({ items: screens, accent, accentSoft, bg,
   const trackRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState(0);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [zoomed, setZoomed] = useState(false);
 
   // Track which screen is centred, for the dots and arrow states.
   useEffect(() => {
@@ -42,6 +48,21 @@ export default function ScreenCarousel({ items: screens, accent, accentSoft, bg,
     track.addEventListener('scroll', onScroll, { passive: true });
     return () => track.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => {
+    setZoomed(false);
+  }, [openIndex]);
+
+  // Keep the page behind the fullscreen view from scrolling.
+  const isOpen = openIndex !== null;
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (openIndex === null) return;
@@ -150,33 +171,48 @@ export default function ScreenCarousel({ items: screens, accent, accentSoft, bg,
         </div>
       </div>
 
-      {openIndex !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          onClick={() => setOpenIndex(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={screens[openIndex].alt}
-        >
-          <button
-            type="button"
-            className="absolute right-4 top-4 z-10 text-3xl text-white"
+      {/* Portalled to <body>: the card's hover transform would otherwise trap `fixed` inside it.
+          Only panning is allowed, since a pinch would zoom the page and stay zoomed after closing.
+          Tapping the image zooms it instead. */}
+      {openIndex !== null &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 flex touch-pan-x touch-pan-y overflow-auto overscroll-contain bg-black/90 p-4"
             onClick={() => setOpenIndex(null)}
-            aria-label="Close fullscreen image"
+            role="dialog"
+            aria-modal="true"
+            aria-label={screens[openIndex].alt}
           >
-            ×
-          </button>
-          <Image
-            src={screens[openIndex].src}
-            alt={screens[openIndex].alt}
-            width={720}
-            height={1377}
-            sizes="100vw"
-            className="h-auto max-h-[90vh] w-auto max-w-full rounded-3xl"
-            onClick={(e) => e.stopPropagation()}
-          />
-        </div>
-      )}
+            <button
+              type="button"
+              className="fixed right-4 top-4 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-3xl text-white"
+              onClick={() => setOpenIndex(null)}
+              aria-label="Close fullscreen image"
+            >
+              ×
+            </button>
+            <button
+              type="button"
+              className={`m-auto shrink-0 ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+              style={{ width: `calc(${FIT_WIDTH} * ${zoomed ? 2 : 1})` }}
+              onClick={(e) => {
+                e.stopPropagation();
+                setZoomed((z) => !z);
+              }}
+              aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
+            >
+              <Image
+                src={screens[openIndex].src}
+                alt={screens[openIndex].alt}
+                width={720}
+                height={1377}
+                sizes="100vw"
+                className="h-auto w-full rounded-3xl"
+              />
+            </button>
+          </div>,
+          document.body
+        )}
     </>
   );
 }
