@@ -1,3 +1,21 @@
+export type Screen = {
+  src: string;
+  title: string;
+  text: string;
+  alt: string;
+  soon?: boolean;
+};
+
+export type ScreenGallery = {
+  /** Borders, dots and badge. Must be 6-digit hex: the carousel appends an alpha suffix. */
+  accent: string;
+  /** Card background. */
+  accentSoft: string;
+  /** Background behind the cards. */
+  bg: string;
+  items: Screen[];
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -6,6 +24,8 @@ export type Project = {
   role?: string;
   stack: string[];
   image?: { src: string; alt: string; bg: string };
+  /** Phone screens shown as a swipeable carousel instead of the single image. */
+  screens?: ScreenGallery;
   metric?: { label: string; value: string; kind: 'add' | 'del' };
   links?: { label: string; href: string }[];
 };
@@ -21,6 +41,38 @@ export const projects: Project[] = [
     role: 'Solo Product Manager + Full Stack Developer — wrote the specs and built the app end-to-end, from the Next.js PWA and Supabase backend to the iOS app with a SwiftUI tab bar and home-screen widget.',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Capacitor', 'SwiftUI'],
     image: { src: '/img/farebud.png', alt: 'Farebud app screenshots', bg: '#fde8e2' },
+    screens: {
+      accent: '#e0533d',
+      accentSoft: '#fbe5df',
+      bg: '#fde8e2',
+      items: [
+        {
+          src: '/img/farebud/budget.webp',
+          title: 'Budget your trip',
+          text: 'Set your own budget and watch it fill up, by category.',
+          alt: 'Farebud trip screen: ฿10,254 spent of a ฿20,000 budget, with a donut chart of spending by category.',
+        },
+        {
+          src: '/img/farebud/balances.webp',
+          title: 'Split fare with your buds',
+          text: 'Share expenses and see who owes whom, in the fewest payments.',
+          alt: 'Farebud balances screen: Cindy pays ฿4,496 and Budi pays ฿1,875 to settle up.',
+        },
+        {
+          src: '/img/farebud/accounts.webp',
+          title: 'Know where your money is',
+          text: 'Cash, banks, e-wallets and cards, each with its own balance.',
+          alt: 'Farebud accounts screen: cash, bank, e-wallet and credit card balances in baht and rupiah.',
+        },
+        {
+          src: '/img/farebud/scan.webp',
+          title: 'Scan a receipt, split the bill',
+          text: 'Snap the bill and split it item by item. Coming soon.',
+          alt: "Preview of Farebud's receipt splitter: a scanned dinner bill with each dish assigned to a friend.",
+          soon: true,
+        },
+      ],
+    },
     links: [
       {
         label: 'Live site',

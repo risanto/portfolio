@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import type { Project } from '@/lib/data';
+import ScreenCarousel from './ScreenCarousel';
 
 export default function ProjectCard({ project }: { project: Project }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -10,7 +11,11 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <>
       <article className="group rounded-lg border border-line bg-paper/70 p-5 sm:p-6 transition hover:-translate-y-0.5 hover:shadow-md hover:duration-300">
-        {project.image ? (
+        {project.screens?.items.length ? (
+          <div className="-mx-5 -mt-5 mb-4 overflow-hidden rounded-t-lg sm:-mx-6 sm:-mt-6">
+            <ScreenCarousel {...project.screens} label={`${project.name} app screens`} />
+          </div>
+        ) : project.image ? (
           <button
             type="button"
             onClick={() => setIsOpen(true)}
@@ -73,7 +78,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
       </article>
 
-      {isOpen && project.image && (
+      {isOpen && project.image && !project.screens?.items.length && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setIsOpen(false)}
