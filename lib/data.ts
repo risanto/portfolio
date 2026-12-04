@@ -5,12 +5,29 @@ export type Project = {
   detail: string;
   role?: string;
   stack: string[];
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; bg: string };
   metric?: { label: string; value: string; kind: 'add' | 'del' };
   links?: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'farebud',
+    name: 'Web + iOS App — Farebud',
+    summary:
+      'A travel budget tracker with group expense splitting, built as an installable web app with an iOS app coming soon.',
+    detail:
+      'Farebud helps travelers track a trip budget across currencies, split expenses with friends, and settle up in the fewest payments. Expenses save on the phone first, so it keeps working offline and syncs later.',
+    role: 'Solo Product Manager + Full Stack Developer — wrote the specs and built the app end-to-end, from the Next.js PWA and Supabase backend to the iOS app with a SwiftUI tab bar and home-screen widget.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Capacitor', 'SwiftUI'],
+    image: { src: '/img/farebud.png', alt: 'Farebud app screenshots', bg: '#fde8e2' },
+    links: [
+      {
+        label: 'Live site',
+        href: 'https://farebud.vercel.app',
+      },
+    ],
+  },
   {
     slug: 'martonun',
     name: 'iPadOS Installation — Martonun',
@@ -20,7 +37,7 @@ export const projects: Project[] = [
       'Visitors move a physical console (handle and slider) to weave an ulos cloth on an iPad.',
     role: 'Tech Developer — built the projected cloth display and the four-corner warp on the iPad, working alongside teammates on the iPad game screen and console input.',
     stack: ['SwiftUI', 'Embedded Swift (ESP32-C6) with Wi-Fi', 'three.js'],
-    image: { src: '/img/martonun.png', alt: 'Martonun installation' },
+    image: { src: '/img/martonun.png', alt: 'Martonun installation', bg: '#032221' },
     links: [
       {
         label: 'Demo video',
@@ -36,7 +53,7 @@ export const projects: Project[] = [
       'Aujour lowers the friction of journaling by letting users pick a daily prompt and speak instead of type, then organizes recordings into a browsable monthly calendar of memories.',
     role: 'Solo Product Manager + iOS Developer — wrote the PRD, ran peer interviews to validate assumptions, and built the app end-to-end using SwiftUI and SwiftData in an MVVM architecture.',
     stack: ['SwiftUI', 'SwiftData', 'AVFoundation'],
-    image: { src: '/img/aujour.png', alt: 'Aujour app screenshot' },
+    image: { src: '/img/aujour.png', alt: 'Aujour app screenshot', bg: '#ffffff' },
     links: [
       {
         label: 'Case study',
@@ -56,7 +73,7 @@ export const projects: Project[] = [
       'Gowes helps cyclists estimate pollution exposure based on their route, duration, and departure time using spatio-temporal model.',
     role: 'Project Manager + iOS Developer — coordinated 4 teammates, managed the project timeline and task board, and implemented the UI and MapKit-based route logic.',
     stack: ['SwiftUI', 'MapKit', 'CoreML', 'Foundation Models'],
-    image: { src: '/img/gowes.png', alt: 'Gowes app screenshot' },
+    image: { src: '/img/gowes.png', alt: 'Gowes app screenshot', bg: '#f2f2f2' },
     links: [
       {
         label: 'Demo video',
@@ -71,7 +88,7 @@ export const projects: Project[] = [
     detail: 'Datemate helps couples decide where to go for a date based on their preferences.',
     role: 'iOS Developer on a team of 5 — implemented the home screen UI and the solo recommendation flow.',
     stack: ['SwiftUI', 'Foundation Models', 'GameKit'],
-    image: { src: '/img/datemate.png', alt: 'Datemate app screenshot' },
+    image: { src: '/img/datemate.png', alt: 'Datemate app screenshot', bg: '#f5f5f5' },
     links: [
       {
         label: 'Demo video',

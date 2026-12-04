@@ -14,7 +14,8 @@ export default function ProjectCard({ project }: { project: Project }) {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="relative -mx-5 -mt-5 mb-4 block aspect-video w-[calc(100%+2.5rem)] cursor-zoom-in overflow-hidden rounded-t-lg sm:-mx-6 sm:w-[calc(100%+3rem)]"
+            className="relative -mx-5 -mt-5 sm:-mt-6 mb-4 block aspect-video w-[calc(100%+2.5rem)] cursor-zoom-in overflow-hidden rounded-t-lg sm:-mx-6 sm:w-[calc(100%+3rem)]"
+            style={{ backgroundColor: project.image.bg }}
             aria-label={`View ${project.image.alt} fullscreen`}
           >
             <Image
